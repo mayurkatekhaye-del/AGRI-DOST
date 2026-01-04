@@ -1,0 +1,23 @@
+version: '3.8'
+services:
+  postgres:
+    image: timescale/timescaledb:latest-pg14
+    environment:
+      POSTGRES_USER: agri
+      POSTGRES_PASSWORD: agri_pass
+      POSTGRES_DB: agri_dost
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  mosquitto:
+    image: eclipse-mosquitto:2.0
+    ports:
+      - "1883:1883"
+      - "9001:9001" # websocket
+    volumes:
+      - ./mosquitto/config:/mosquitto/config
+
+volumes:
+  pgdata:
